@@ -311,7 +311,7 @@ def convert_scanpy_to_mdv(
 
     #now add layers
     if add_layer_data:
-        for layer,matrix in scanpy_object.layers.items():
+        for layer,matrix in named_layers(scanpy_object):
             matrix,sparse = get_matrix(matrix)
             print(f"Adding layer {layer}")
             mdv.add_rows_as_columns_subgroup(
@@ -388,9 +388,7 @@ def convert_mudata_to_mdv(folder,mudata_object,max_dims=3,delete_existing=False,
         if matrix.shape[1] !=0:
             p.add_rows_as_columns_subgroup("cells",mod,mod+"_expr",matrix,sparse=sparse, chunk_data=chunk_data)
         #now add the layers (if there are any)
-        layers = mdata.layers.keys()
-        for layer in layers:
-            matrix  = mdata.layers[layer]
+        for layer, matrix in named_layers(mdata):
             matrix,sparse = get_matrix(matrix,md.obs_names,mdata.obs_names)
             p.add_rows_as_columns_subgroup("cells",mod,f"{mod}_{layer}",matrix,sparse=sparse, chunk_data=chunk_data)
     return p
@@ -398,6 +396,14 @@ def convert_mudata_to_mdv(folder,mudata_object,max_dims=3,delete_existing=False,
 
 # The main_names correspond to obs_names in the main anndata object
 # and the mod_names those in the modality.
+def named_layers(adata: AnnData) -> list[tuple[str, Any]]:
+    """The layers of `adata` without `.X`.
+
+    anndata 0.13 also gives `.X` under the `None` key of `adata.layers`.
+    """
+    return [(name, matrix) for name, matrix in adata.layers.items() if name is not None]
+
+
 # Only required if data is being added from a modality,as sometimes
 # the modality's obs_names will be in a different order and/or a subset of the main names
 # Hence a sparse matrix corresponding to the main indices needs to be created

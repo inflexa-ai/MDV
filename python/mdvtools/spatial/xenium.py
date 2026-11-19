@@ -9,7 +9,7 @@ Should be made to more easily consume multiple xenium datasets in the same proje
 from anndata import AnnData
 
 from mdvtools.mdvproject import MDVProject
-from mdvtools.conversions import get_matrix, _add_dims
+from mdvtools.conversions import get_matrix, _add_dims, named_layers
 from typing import Optional, List
 import spatialdata as sd
 from spatialdata.transformations import (
@@ -202,7 +202,7 @@ def convert_xenium_to_mdv(
         )
     
     # Add additional layers if present
-    for layer_name, layer_matrix in adata.layers.items():
+    for layer_name, layer_matrix in named_layers(adata):
         print(f"Adding layer {layer_name}")
         layer_matrix, layer_sparse = get_matrix(layer_matrix)
         if layer_matrix is not None and layer_matrix.shape[1] != 0:
