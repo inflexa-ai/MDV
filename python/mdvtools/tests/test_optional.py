@@ -45,7 +45,7 @@ def test_require_extra_raises_with_actionable_message():
     with pytest.raises(ModuleNotFoundError) as exc:
         require_extra("app", _MISSING)
     msg = str(exc.value)
-    assert 'pip install "mdvtools[app]"' in msg
+    assert 'pip install "inflexa-mdvtools[app]"' in msg
     assert _MISSING in msg  # names the missing package
 
 

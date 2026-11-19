@@ -1374,6 +1374,174 @@ wheels = [
 ]
 
 [[package]]
+name = "inflexa-mdvtools"
+version = "1.3.0.post1"
+source = { editable = "." }
+dependencies = [
+    { name = "anndata" },
+    { name = "fasteners" },
+    { name = "flask" },
+    { name = "flask-socketio" },
+    { name = "generate-tiff-offsets" },
+    { name = "gevent" },
+    { name = "h5py" },
+    { name = "mudata" },
+    { name = "numcodecs" },
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "polars" },
+    { name = "scanpy" },
+    { name = "scipy" },
+    { name = "spatialdata" },
+    { name = "spatialdata-io" },
+    { name = "werkzeug" },
+]
+
+[package.optional-dependencies]
+all = [
+    { name = "auth0-python" },
+    { name = "authlib" },
+    { name = "faiss-cpu" },
+    { name = "flask-jwt-extended" },
+    { name = "flask-sqlalchemy" },
+    { name = "gspread" },
+    { name = "gunicorn" },
+    { name = "langchain" },
+    { name = "langchain-community" },
+    { name = "langchain-experimental" },
+    { name = "langchain-openai" },
+    { name = "matplotlib" },
+    { name = "nbformat" },
+    { name = "oauth2client" },
+    { name = "psycogreen" },
+    { name = "psycopg2-binary" },
+    { name = "python-dotenv" },
+    { name = "python-jose" },
+    { name = "redis" },
+    { name = "regex" },
+    { name = "requests" },
+    { name = "ruff" },
+    { name = "tabulate" },
+]
+app = [
+    { name = "auth0-python" },
+    { name = "authlib" },
+    { name = "faiss-cpu" },
+    { name = "flask-jwt-extended" },
+    { name = "flask-sqlalchemy" },
+    { name = "gspread" },
+    { name = "gunicorn" },
+    { name = "langchain" },
+    { name = "langchain-community" },
+    { name = "langchain-experimental" },
+    { name = "langchain-openai" },
+    { name = "matplotlib" },
+    { name = "nbformat" },
+    { name = "oauth2client" },
+    { name = "psycogreen" },
+    { name = "psycopg2-binary" },
+    { name = "python-dotenv" },
+    { name = "python-jose" },
+    { name = "redis" },
+    { name = "regex" },
+    { name = "requests" },
+    { name = "ruff" },
+    { name = "tabulate" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "dummy-spatialdata", marker = "python_full_version >= '3.12'" },
+    { name = "jupyterlab" },
+    { name = "leidenalg" },
+    { name = "ome-types" },
+    { name = "packaging" },
+    { name = "pillow" },
+    { name = "pyright" },
+    { name = "pytest" },
+    { name = "ruff" },
+    { name = "seaborn" },
+    { name = "setuptools" },
+    { name = "spatialdata-plot" },
+    { name = "statsmodels" },
+    { name = "umap-learn" },
+]
+docs = [
+    { name = "sphinx" },
+    { name = "sphinx-autoapi" },
+    { name = "sphinx-rtd-theme" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "anndata", specifier = ">=0.12.2,<0.14" },
+    { name = "auth0-python", marker = "extra == 'app'", specifier = ">=4.9.0,<5" },
+    { name = "authlib", marker = "extra == 'app'", specifier = "==1.6.4" },
+    { name = "faiss-cpu", marker = "extra == 'app'", specifier = "==1.12.0" },
+    { name = "fasteners", specifier = ">=0.18,<0.19" },
+    { name = "flask", specifier = ">=2.2.5,<4" },
+    { name = "flask-jwt-extended", marker = "extra == 'app'", specifier = ">=4.7.1,<5" },
+    { name = "flask-socketio", specifier = ">=5.3.6,<6" },
+    { name = "flask-sqlalchemy", marker = "extra == 'app'", specifier = ">=3.1.1,<4" },
+    { name = "generate-tiff-offsets", specifier = ">=0.1.7,<0.2" },
+    { name = "gevent", specifier = ">=25.5.1,<26" },
+    { name = "gspread", marker = "extra == 'app'", specifier = ">=6.1.2,<7" },
+    { name = "gunicorn", marker = "extra == 'app'", specifier = "==23.0.0" },
+    { name = "h5py", specifier = ">=3.10.0,<4" },
+    { name = "inflexa-mdvtools", extras = ["app"], marker = "extra == 'all'" },
+    { name = "langchain", marker = "extra == 'app'", specifier = ">=0.3.27,<0.4" },
+    { name = "langchain-community", marker = "extra == 'app'", specifier = ">=0.3,<0.4" },
+    { name = "langchain-experimental", marker = "extra == 'app'", specifier = ">=0.3.4,<0.4" },
+    { name = "langchain-openai", marker = "extra == 'app'", specifier = ">=0.3.33,<0.4" },
+    { name = "matplotlib", marker = "extra == 'app'", specifier = ">=3.8.4,<4" },
+    { name = "mudata", specifier = ">=0.3.0" },
+    { name = "nbformat", marker = "extra == 'app'", specifier = ">=5.10.4,<6" },
+    { name = "numcodecs", specifier = ">=0.16.1" },
+    { name = "numpy", specifier = ">=2,<2.6" },
+    { name = "oauth2client", marker = "extra == 'app'", specifier = ">=4.1.3,<5" },
+    { name = "pandas", specifier = ">=2.3.2,<3" },
+    { name = "polars", specifier = ">=1.31.0,<2" },
+    { name = "psycogreen", marker = "extra == 'app'", specifier = ">=1.0.2,<2" },
+    { name = "psycopg2-binary", marker = "extra == 'app'", specifier = ">=2.9.9,<3" },
+    { name = "python-dotenv", marker = "extra == 'app'", specifier = ">=1.0.1,<2" },
+    { name = "python-jose", marker = "extra == 'app'", specifier = ">=3.3.0,<4" },
+    { name = "redis", marker = "extra == 'app'", specifier = ">=5.2.1,<6" },
+    { name = "regex", marker = "extra == 'app'", specifier = ">=2024.5.15,<2025" },
+    { name = "requests", marker = "extra == 'app'", specifier = ">=2.32.3,<3" },
+    { name = "ruff", marker = "extra == 'app'", specifier = ">=0.3.7,<0.4" },
+    { name = "scanpy", specifier = ">=1.11.4,<1.13" },
+    { name = "scipy", specifier = ">=1.11.3,<2" },
+    { name = "spatialdata", specifier = ">=0.7.2,<0.9" },
+    { name = "spatialdata-io", specifier = ">=0.6.0,<0.8" },
+    { name = "tabulate", marker = "extra == 'app'", specifier = ">=0.9.0,<0.10" },
+    { name = "werkzeug", specifier = ">=3.0.2,<4" },
+]
+provides-extras = ["app", "all"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "dummy-spatialdata", marker = "python_full_version == '3.12.*'", specifier = ">=0.1.9,<0.2" },
+    { name = "jupyterlab", specifier = "==4.4.9" },
+    { name = "leidenalg", specifier = ">=0.10.2,<0.11" },
+    { name = "ome-types", specifier = ">=0.5.0,<0.6" },
+    { name = "packaging", specifier = ">=24.0,<25" },
+    { name = "pillow", specifier = ">=10.3.0,<11" },
+    { name = "pyright", specifier = ">=1.1.402,<2" },
+    { name = "pytest", specifier = ">=8.1.1,<9" },
+    { name = "ruff", specifier = ">=0.3.7,<0.4" },
+    { name = "seaborn", specifier = ">=0.13.2,<0.14" },
+    { name = "setuptools", specifier = "==80.9.0" },
+    { name = "spatialdata-plot", specifier = ">=0.2.12,<0.3" },
+    { name = "statsmodels", specifier = ">=0.14.2,<0.15" },
+    { name = "umap-learn", specifier = ">=0.5.6,<0.6" },
+]
+docs = [
+    { name = "sphinx", specifier = ">=7.3.7,<8" },
+    { name = "sphinx-autoapi", specifier = ">=3.0.0,<4" },
+    { name = "sphinx-rtd-theme", specifier = ">=2.0.0,<3" },
+]
+
+[[package]]
 name = "iniconfig"
 version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2114,174 +2282,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz", hash = "sha256:bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba", size = 8729, upload-time = "2022-08-14T12:40:10.846Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl", hash = "sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8", size = 9979, upload-time = "2022-08-14T12:40:09.779Z" },
-]
-
-[[package]]
-name = "mdvtools"
-version = "1.2.3"
-source = { editable = "." }
-dependencies = [
-    { name = "anndata" },
-    { name = "fasteners" },
-    { name = "flask" },
-    { name = "flask-socketio" },
-    { name = "generate-tiff-offsets" },
-    { name = "gevent" },
-    { name = "h5py" },
-    { name = "mudata" },
-    { name = "numcodecs" },
-    { name = "numpy" },
-    { name = "pandas" },
-    { name = "polars" },
-    { name = "scanpy" },
-    { name = "scipy" },
-    { name = "spatialdata" },
-    { name = "spatialdata-io" },
-    { name = "werkzeug" },
-]
-
-[package.optional-dependencies]
-all = [
-    { name = "auth0-python" },
-    { name = "authlib" },
-    { name = "faiss-cpu" },
-    { name = "flask-jwt-extended" },
-    { name = "flask-sqlalchemy" },
-    { name = "gspread" },
-    { name = "gunicorn" },
-    { name = "langchain" },
-    { name = "langchain-community" },
-    { name = "langchain-experimental" },
-    { name = "langchain-openai" },
-    { name = "matplotlib" },
-    { name = "nbformat" },
-    { name = "oauth2client" },
-    { name = "psycogreen" },
-    { name = "psycopg2-binary" },
-    { name = "python-dotenv" },
-    { name = "python-jose" },
-    { name = "redis" },
-    { name = "regex" },
-    { name = "requests" },
-    { name = "ruff" },
-    { name = "tabulate" },
-]
-app = [
-    { name = "auth0-python" },
-    { name = "authlib" },
-    { name = "faiss-cpu" },
-    { name = "flask-jwt-extended" },
-    { name = "flask-sqlalchemy" },
-    { name = "gspread" },
-    { name = "gunicorn" },
-    { name = "langchain" },
-    { name = "langchain-community" },
-    { name = "langchain-experimental" },
-    { name = "langchain-openai" },
-    { name = "matplotlib" },
-    { name = "nbformat" },
-    { name = "oauth2client" },
-    { name = "psycogreen" },
-    { name = "psycopg2-binary" },
-    { name = "python-dotenv" },
-    { name = "python-jose" },
-    { name = "redis" },
-    { name = "regex" },
-    { name = "requests" },
-    { name = "ruff" },
-    { name = "tabulate" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "dummy-spatialdata", marker = "python_full_version >= '3.12'" },
-    { name = "jupyterlab" },
-    { name = "leidenalg" },
-    { name = "ome-types" },
-    { name = "packaging" },
-    { name = "pillow" },
-    { name = "pyright" },
-    { name = "pytest" },
-    { name = "ruff" },
-    { name = "seaborn" },
-    { name = "setuptools" },
-    { name = "spatialdata-plot" },
-    { name = "statsmodels" },
-    { name = "umap-learn" },
-]
-docs = [
-    { name = "sphinx" },
-    { name = "sphinx-autoapi" },
-    { name = "sphinx-rtd-theme" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "anndata", specifier = "==0.12.2" },
-    { name = "auth0-python", marker = "extra == 'app'", specifier = ">=4.9.0,<5" },
-    { name = "authlib", marker = "extra == 'app'", specifier = "==1.6.4" },
-    { name = "faiss-cpu", marker = "extra == 'app'", specifier = "==1.12.0" },
-    { name = "fasteners", specifier = ">=0.18,<0.19" },
-    { name = "flask", specifier = "==3.0.3" },
-    { name = "flask-jwt-extended", marker = "extra == 'app'", specifier = ">=4.7.1,<5" },
-    { name = "flask-socketio", specifier = ">=5.3.6,<6" },
-    { name = "flask-sqlalchemy", marker = "extra == 'app'", specifier = ">=3.1.1,<4" },
-    { name = "generate-tiff-offsets", specifier = ">=0.1.7,<0.2" },
-    { name = "gevent", specifier = ">=25.5.1,<26" },
-    { name = "gspread", marker = "extra == 'app'", specifier = ">=6.1.2,<7" },
-    { name = "gunicorn", marker = "extra == 'app'", specifier = "==23.0.0" },
-    { name = "h5py", specifier = ">=3.10.0,<4" },
-    { name = "langchain", marker = "extra == 'app'", specifier = ">=0.3.27,<0.4" },
-    { name = "langchain-community", marker = "extra == 'app'", specifier = ">=0.3,<0.4" },
-    { name = "langchain-experimental", marker = "extra == 'app'", specifier = ">=0.3.4,<0.4" },
-    { name = "langchain-openai", marker = "extra == 'app'", specifier = ">=0.3.33,<0.4" },
-    { name = "matplotlib", marker = "extra == 'app'", specifier = ">=3.8.4,<4" },
-    { name = "mdvtools", extras = ["app"], marker = "extra == 'all'" },
-    { name = "mudata", specifier = ">=0.3.0" },
-    { name = "nbformat", marker = "extra == 'app'", specifier = ">=5.10.4,<6" },
-    { name = "numcodecs", specifier = ">=0.16.1" },
-    { name = "numpy", specifier = "<2.3.0" },
-    { name = "oauth2client", marker = "extra == 'app'", specifier = ">=4.1.3,<5" },
-    { name = "pandas", specifier = "==2.3.2" },
-    { name = "polars", specifier = ">=1.31.0,<2" },
-    { name = "psycogreen", marker = "extra == 'app'", specifier = ">=1.0.2,<2" },
-    { name = "psycopg2-binary", marker = "extra == 'app'", specifier = ">=2.9.9,<3" },
-    { name = "python-dotenv", marker = "extra == 'app'", specifier = ">=1.0.1,<2" },
-    { name = "python-jose", marker = "extra == 'app'", specifier = ">=3.3.0,<4" },
-    { name = "redis", marker = "extra == 'app'", specifier = ">=5.2.1,<6" },
-    { name = "regex", marker = "extra == 'app'", specifier = ">=2024.5.15,<2025" },
-    { name = "requests", marker = "extra == 'app'", specifier = ">=2.32.3,<3" },
-    { name = "ruff", marker = "extra == 'app'", specifier = ">=0.3.7,<0.4" },
-    { name = "scanpy", specifier = "==1.11.4" },
-    { name = "scipy", specifier = ">=1.11.3,<2" },
-    { name = "spatialdata", specifier = ">=0.7.2,<0.8" },
-    { name = "spatialdata-io", specifier = ">=0.6.0,<0.7" },
-    { name = "tabulate", marker = "extra == 'app'", specifier = ">=0.9.0,<0.10" },
-    { name = "werkzeug", specifier = ">=3.0.2,<4" },
-]
-provides-extras = ["app", "all"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "dummy-spatialdata", marker = "python_full_version == '3.12.*'", specifier = ">=0.1.9,<0.2" },
-    { name = "jupyterlab", specifier = "==4.4.9" },
-    { name = "leidenalg", specifier = ">=0.10.2,<0.11" },
-    { name = "ome-types", specifier = ">=0.5.0,<0.6" },
-    { name = "packaging", specifier = ">=24.0,<25" },
-    { name = "pillow", specifier = ">=10.3.0,<11" },
-    { name = "pyright", specifier = ">=1.1.402,<2" },
-    { name = "pytest", specifier = ">=8.1.1,<9" },
-    { name = "ruff", specifier = ">=0.3.7,<0.4" },
-    { name = "seaborn", specifier = ">=0.13.2,<0.14" },
-    { name = "setuptools", specifier = "==80.9.0" },
-    { name = "spatialdata-plot", specifier = ">=0.2.12,<0.3" },
-    { name = "statsmodels", specifier = ">=0.14.2,<0.15" },
-    { name = "umap-learn", specifier = ">=0.5.6,<0.6" },
-]
-docs = [
-    { name = "sphinx", specifier = ">=7.3.7,<8" },
-    { name = "sphinx-autoapi", specifier = ">=3.0.0,<4" },
-    { name = "sphinx-rtd-theme", specifier = ">=2.0.0,<3" },
 ]
 
 [[package]]

@@ -1,7 +1,7 @@
 """Helpers for optional dependency groups (PEP 621 extras).
 
 The database/server, chat/LLM and auth stack ships behind the single ``app``
-extra (``pip install "mdvtools[app]"``). A bare ``pip install mdvtools`` is the
+extra (``pip install "inflexa-mdvtools[app]"``). A bare ``pip install inflexa-mdvtools`` is the
 slim core (project manipulation, viewing, ``MDVProject.serve()``).
 
 Modules that import the ``app`` stack at top level call :func:`require_extra`
@@ -41,5 +41,5 @@ def require_extra(extra: str, *packages: str) -> None:
         raise ModuleNotFoundError(
             f"This feature requires the optional '{extra}' dependencies "
             f"(missing: {', '.join(missing)}).\n"
-            f'Install them with:  pip install "mdvtools[{extra}]"'
+            f'Install them with:  pip install "inflexa-mdvtools[{extra}]"'
         )

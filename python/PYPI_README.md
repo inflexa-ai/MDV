@@ -1,17 +1,27 @@
-# MDV Tools
+# inflexa-mdvtools
+
+`inflexa-mdvtools` is a fork of `mdvtools` 1.3.0, the Python package of the Multi-Dimensional Viewer (MDV).
+The fork changes the dependency pins of `mdvtools` to version ranges.
+These ranges include the package versions of the Inflexa package store, for example anndata 0.13, spatialdata 0.8, and numpy 2.5.
+The fork also has the code changes that make the conversions work on these versions.
+The import name stays `mdvtools`.
+
+- Fork source: https://github.com/inflexa-ai/MDV (branch `inflexa`)
+- Upstream: https://github.com/Taylor-CCB-Group/MDV (tag `v1.3.0`)
+
+Do not install `inflexa-mdvtools` and `mdvtools` in the same environment, because each package gives the `mdvtools` module.
+
+## About MDV Tools
 
 **Multi-Dimensional Viewer (MDV)** is a web-based application for analysing and visualising
 large, multi-dimensional data (single-cell, spatial, and general tabular data). `mdvtools`
 is the Python package for **creating, manipulating, and viewing MDV projects** — including a
 lightweight local server and the ability to export a project as a static website.
 
-- Homepage / source: https://github.com/Taylor-CCB-Group/MDV
-- Issues: https://github.com/Taylor-CCB-Group/MDV/issues
-
 ## Installation
 
 ```bash
-pip install mdvtools
+pip install inflexa-mdvtools
 ```
 
 This installs the **slim core**: everything you need to build, manipulate, view, and serve
@@ -21,17 +31,11 @@ For the **full application** — database-backed project management, the chat/LL
 and authentication — install the `app` extra:
 
 ```bash
-pip install "mdvtools[app]"
+pip install "inflexa-mdvtools[app]"
 ```
 
 If you call a full-app feature on a slim install, you'll get a clear message telling you to
-`pip install "mdvtools[app]"` rather than a cryptic import error.
-
-> **Testing a pre-release from TestPyPI:**
-> ```bash
-> pip install --index-url https://test.pypi.org/simple/ \
->             --extra-index-url https://pypi.org/simple/ mdvtools
-> ```
+`pip install "inflexa-mdvtools[app]"` rather than a cryptic import error.
 
 ## Quickstart
 
@@ -61,4 +65,4 @@ mdvtools --help
 
 ## License
 
-GPL-3.0-only. See the [repository](https://github.com/Taylor-CCB-Group/MDV) for full details.
+GPL-3.0-only. See the [fork repository](https://github.com/inflexa-ai/MDV) and the [upstream repository](https://github.com/Taylor-CCB-Group/MDV).
