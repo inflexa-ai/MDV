@@ -490,3 +490,36 @@ class TestConversionDataIntegrity:
 
 if __name__ == "__main__":
     pytest.main([__file__]) 
+
+
+def test_numeric_object_column_with_many_values_is_unique(tmp_path):
+    project = MDVProject(str(tmp_path / "project"), delete_existing=True)
+    ids = pd.Series(range(65537), dtype=object)
+
+    project.add_datasource("cells", pd.DataFrame({"cell_id": ids}))
+
+    columns = {c["field"]: c for c in project.get_datasource_metadata("cells")["columns"]}
+    assert columns["cell_id"]["datatype"] == "unique"
+    assert project.get_column("cells", "cell_id")[:3] == ["0", "1", "2"]
+
+
+
+@pytest.mark.parametrize("count, datatype", [(3, "text"), (65537, "unique")])
+def test_bytes_column_is_added(tmp_path, count, datatype):
+    project = MDVProject(str(tmp_path / "project"), delete_existing=True)
+    project.add_datasource("cells", pd.DataFrame({"x": np.zeros(count)}))
+
+    project.set_column("cells", {"name": "id", "field": "id"}, np.array([f"b{i}".encode() for i in range(count)]))
+
+    columns = {c["field"]: c for c in project.get_datasource_metadata("cells")["columns"]}
+    assert columns["id"]["datatype"] == datatype
+    assert len(project.get_column("cells", "id")) == count
+
+
+def test_numeric_object_text_column_keeps_distinct_codes(tmp_path):
+    project = MDVProject(str(tmp_path / "project"), delete_existing=True)
+    project.add_datasource("cells", pd.DataFrame({"x": np.zeros(2)}))
+
+    project.set_column("cells", {"name": "c", "field": "c"}, pd.Series([0.0, 2**53 + 1], dtype=object))
+
+    assert len(set(project.get_column("cells", "c"))) == 2

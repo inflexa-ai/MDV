@@ -1021,7 +1021,7 @@ class MDVProject:
             d = {k: v for k, v in zip(data.index, data[c["field"]])}
             # v slow - needs improving
             # py-right: `Argument of type "Series | Unknown | DataFrame" cannot be assigned to parameter "data" of type "Series"`
-            ncol = newdf.apply(lambda row: d.get(row[0], missing_value), axis=1)
+            ncol = newdf.apply(lambda row: d.get(row.iloc[0], missing_value), axis=1)
             assert isinstance(ncol, pandas.Series)
             add_column_to_group(c, ncol, gr, len(ncol), self.skip_column_clean)
             ds["columns"].append(c)
@@ -2597,8 +2597,14 @@ def add_column_to_group(
             assert isinstance(cat, pandas.Series)
             data = cat
         else:
+            # pandas 3 has no value_counts for a fixed-width bytes (numpy S) column
+            if data.dtype.kind == "S":
+                data = data.astype(object)
             # may need to double-check this...
             data = data.fillna("ND")
+            # pandas 2 inferred the dtype of an object column here (e.g. ints to int64), and pandas 3 keeps
+            # the objects; map(vdict) below then misses keys that the inferred dict index changed
+            data = data.infer_objects()
         values = data.value_counts()
 
         if len(values) < 65537 and col["datatype"] != "unique":

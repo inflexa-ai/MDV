@@ -1,26 +1,32 @@
 """The conversions on the package versions of the Inflexa package store.
 
-``store-constraints.txt`` holds the pins of the store. Run this file in an
-environment that was installed with ``-c store-constraints.txt``.
+The store resolves each arch on its own, thus ``store-constraints.<arch>.txt``
+holds the pins of one arch. Run this file in an environment that was installed
+with ``-c`` and that file, and name the same file in INFLEXA_STORE_CONSTRAINTS.
 """
 
 import json
+import os
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from mdvtools.conversions import convert_scanpy_to_mdv
 from .mock_anndata import create_minimal_anndata
 
-STORE_CONSTRAINTS = Path(__file__).resolve().parents[2] / "store-constraints.txt"
 STORE_ROOTS = ("anndata", "pandas", "scanpy", "numpy", "spatialdata", "spatialdata-io", "zarr")
 
 
 def _store_pins() -> dict[str, str]:
+    constraints_file = os.environ.get("INFLEXA_STORE_CONSTRAINTS")
+    if not constraints_file:
+        pytest.skip("INFLEXA_STORE_CONSTRAINTS names no store constraints file")
+    constraints = Path(__file__).resolve().parents[2] / constraints_file
     pins = {}
-    for line in STORE_CONSTRAINTS.read_text().splitlines():
+    for line in constraints.read_text().splitlines():
         if "==" in line:
             name, pinned = line.strip().split("==", 1)
             pins[name.lower()] = pinned
