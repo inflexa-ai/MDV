@@ -54,6 +54,7 @@ types = {
     "int64": "integer",
     "O": "text",
     "object": "text",
+    "str": "text",
     "bool": "boolean",  # 0 or 1? currently breaks this script if I make this integer
 }
 

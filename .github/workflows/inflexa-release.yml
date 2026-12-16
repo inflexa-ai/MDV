@@ -3,12 +3,46 @@ on:
   push:
     tags:
       - "inflexa-v*"
+  pull_request:
+    branches:
+      - inflexa
 
 permissions:
   contents: read
 
 jobs:
+  test:
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    env:
+      INFLEXA_STORE_CONSTRAINTS: store-constraints.${{ matrix.arch }}.txt
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          working-directory: python
+          enable-cache: false
+
+      - name: Install on the package-store pins
+        run: |
+          uv venv -p 3.12
+          uv pip install -e . -c "$INFLEXA_STORE_CONSTRAINTS" "pytest>=8.1.1,<9" "dummy-spatialdata>=0.1.9,<0.2" leidenalg
+
+      - name: Test the conversions on the package-store pins
+        run: .venv/bin/python -m pytest mdvtools/tests/test_inflexa_store_versions.py mdvtools/tests/test_conversion_edge_cases.py mdvtools/tests/test_optional.py mdvtools/tests/test_csv_to_static.py mdvtools/tests/test_categorical_data.py
+
   build:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -24,14 +58,6 @@ jobs:
       - name: The tag names the package version
         run: test "${GITHUB_REF_NAME#inflexa-v}" = "$(uv version --short)"
 
-      - name: Install on the package-store pins
-        run: |
-          uv venv -p 3.12
-          uv pip install -e . -c store-constraints.txt "pytest>=8.1.1,<9" "dummy-spatialdata>=0.1.9,<0.2" leidenalg
-
-      - name: Test the conversions on the package-store pins
-        run: .venv/bin/python -m pytest mdvtools/tests/test_inflexa_store_versions.py mdvtools/tests/test_conversion_edge_cases.py mdvtools/tests/test_optional.py
-
       - run: uv build
 
       - uses: actions/upload-artifact@v4
@@ -40,7 +66,7 @@ jobs:
           path: python/dist/
 
   publish:
-    needs: build
+    needs: [test, build]
     runs-on: ubuntu-latest
     environment: pypi
     permissions:

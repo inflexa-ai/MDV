@@ -390,7 +390,10 @@ class MockAnnDataFactory:
                     [f'chr{i}' for i in np.random.randint(1, 23, n_genes)]
                 ),
                 'mean_expression': np.random.exponential(1, n_genes),
-                'highly_variable': np.random.choice([True, False], n_genes, p=[0.2, 0.8]),
+                'highly_variable': pd.Series(
+                    np.random.choice([True, False], n_genes, p=[0.2, 0.8]),
+                    dtype='object'
+                ),
                 'mt': pd.Series(
                     [name.startswith('MT-') for name in [f'GENE_{i:05d}' for i in range(n_genes)]],
                     dtype='object'
